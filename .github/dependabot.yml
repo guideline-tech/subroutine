@@ -4,38 +4,56 @@ updates:
     directory: "/"
     open-pull-requests-limit: 20
     schedule:
-      interval: "daily"
+      interval: "monthly"
       time: "09:00"
       timezone: "America/New_York"
     commit-message:
       prefix: "[github-actions] "
+    groups:
+      github-actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      github-actions-major:
+        update-types:
+          - "major"
   - package-ecosystem: "bundler"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
       time: "08:30"
       timezone: "America/New_York"
+    allow:
+      - dependency-type: "all"
     versioning-strategy: increase
     open-pull-requests-limit: 20
     insecure-external-code-execution: deny
-    allow:
-      - dependency-type: "all"
-    ignore:
-      - dependency-name: "json"
-        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "[bundler] "
     groups:
-      monthly:
-        patterns:
-          - "*" 
-        exclude-patterns:
-          - "rails"
-          - "active*"
-          - "action*"
-      rails:
+      rails-minor-patch:
         patterns:
           - "rails"
           - "active*"
           - "action*"
-
+        update-types:
+          - "minor"
+          - "patch"
+      rails-major:
+        patterns:
+          - "rails"
+          - "active*"
+          - "action*"
+        update-types:
+          - "major"
+      bundler-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      bundler-major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
